@@ -1,0 +1,37 @@
+<div class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <h1 class="hero-title">Elige tu Cocktel</h1>
+    <p class="hero-subtitle">Explora nuestra colecci&oacute;n de cocktails internacionales</p>
+
+    <div class="search-box mb-4 mx-auto">
+      <div class="input-group input-group-lg">
+        <span class="input-group-text bg-transparent border-white text-white"><i class="bi bi-search"></i></span>
+        <input
+          type="text"
+          class="form-control form-control-lg bg-transparent border-white text-white placeholder-white"
+          placeholder="Buscar cocktail..."
+          #heroSearch
+          (keydown.enter)="searchAll(heroSearch.value)"
+        />
+        <button class="btn btn-outline-light" type="button" (click)="searchAll(heroSearch.value)">
+          <i class="bi bi-arrow-right"></i>
+        </button>
+      </div>
+    </div>
+
+    <p class="mb-2 small opacity-75">o explora por categor&iacute;a:</p>
+    <div class="d-flex flex-wrap justify-content-center gap-2">
+      @for (cat of featuredCategories; track cat) {
+        <a class="btn btn-outline-light btn-sm rounded-pill px-3 py-2" [routerLink]="['/listadoCategoria', cat]">
+          <i class="bi {{ getIcon(cat) }} me-1"></i>
+          {{ formatCategoryName(cat) }}
+        </a>
+      }
+    </div>
+    @if (categorias().length) {
+      <p class="mt-4 mb-0 small opacity-75">{{ categorias().length }} categor&iacute;as disponibles</p>
+    }
+  </div>
+</div>

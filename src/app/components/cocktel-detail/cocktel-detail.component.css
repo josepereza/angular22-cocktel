@@ -1,0 +1,43 @@
+.detail-title {
+  font-family: 'Sedgwick Ave', cursive;
+  font-size: clamp(1.8rem, 5vw, 2.8rem);
+  line-height: 1.2;
+}
+
+.badge-category {
+  background: #e8e0ff;
+  color: #5e35b1;
+}
+
+.badge-alcoholic {
+  background: #fff3e0;
+  color: #e65100;
+}
+
+.badge-glass {
+  background: #e0f2f1;
+  color: #00695c;
+}
+
+.section-title {
+  font-weight: 600;
+  color: #333;
+}
+
+.bullet {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #7c4dff;
+  flex-shrink: 0;
+}
+
+.list-group-item {
+  border-top-width: 0;
+  font-size: 0.95rem;
+}
+
+.list-group-item:first-child {
+  border-top-width: 1px;
+}

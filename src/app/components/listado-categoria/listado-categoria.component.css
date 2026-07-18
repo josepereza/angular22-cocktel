@@ -1,0 +1,46 @@
+.page-title {
+  font-family: 'Sedgwick Ave', cursive;
+  font-size: 1.8rem;
+}
+
+.drink-card {
+  cursor: pointer;
+  border-radius: 12px;
+  transition: transform 0.2s, box-shadow 0.2s;
+  overflow: hidden;
+}
+
+.drink-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 25px rgba(0,0,0,0.12) !important;
+}
+
+.card-img-wrapper {
+  overflow: hidden;
+  aspect-ratio: 1;
+}
+
+.card-img-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s;
+}
+
+.drink-card:hover .card-img-wrapper img {
+  transform: scale(1.08);
+}
+
+.card-body {
+  padding: 12px;
+}
+
+.card-title {
+  font-size: 0.95rem;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+@media (max-width: 576px) {
+  .page-title { font-size: 1.4rem; }
+}

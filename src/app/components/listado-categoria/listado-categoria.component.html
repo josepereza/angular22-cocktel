@@ -1,0 +1,52 @@
+<div class="container py-4">
+  <div class="d-flex align-items-center gap-2 mb-4">
+    <button class="btn btn-sm btn-outline-secondary rounded-pill" (click)="router.navigate(['/intro'])">
+      <i class="bi bi-arrow-left me-1"></i> Volver
+    </button>
+    <h1 class="h3 mb-0 page-title">Listado</h1>
+  </div>
+
+  <div class="row justify-content-center mb-4">
+    <div class="col-12 col-md-8 col-lg-6">
+      <div class="input-group">
+        <span class="input-group-text bg-white"><i class="bi bi-search"></i></span>
+        <input
+          type="text"
+          class="form-control"
+          id="search-input"
+          placeholder="Buscar cocktail..."
+          (input)="searchTerm.set($any($event.target).value)"
+        />
+      </div>
+    </div>
+  </div>
+
+  @if (isLoading()) {
+    <div class="text-center py-5">
+      <div class="spinner-border text-primary" role="status">
+        <span class="visually-hidden">Cargando...</span>
+      </div>
+    </div>
+  }
+
+  <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-3">
+    @for (item of drinks(); track item.idDrink) {
+      <div class="col">
+        <div class="card h-100 drink-card border-0 shadow-sm" (click)="verDetail(item.idDrink)">
+          <div class="card-img-wrapper">
+            <img [src]="item.strDrinkThumb" class="card-img-top" [alt]="item.strDrink" loading="lazy" />
+          </div>
+          <div class="card-body text-center">
+            <h6 class="card-title mb-0">{{ item.strDrink }}</h6>
+          </div>
+        </div>
+      </div>
+    } @empty {
+      @if (!isLoading()) {
+        <div class="col-12">
+          <p class="text-center text-muted py-5 mb-0">No se encontraron resultados</p>
+        </div>
+      }
+    }
+  </div>
+</div>
